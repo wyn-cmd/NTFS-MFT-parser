@@ -11,6 +11,9 @@ def main():
         print("error: MFT.raw not found. Extract the $MFT from an NTFS volume "
               "and place it in the project directory as MFT.raw.")
         return
+    except OSError as e:
+        print(f"error: failed to build timeline: {e}")
+        return
     except Exception as e:
         print(f"error building timeline: {e}")
         return
